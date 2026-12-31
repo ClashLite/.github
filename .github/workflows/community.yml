@@ -1,0 +1,98 @@
+name: Community files
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '*.md'
+      - 'profile/README.md'
+      - '.github/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check community links and forms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install YAML parser
+        run: |
+          python3 -I -m venv "$RUNNER_TEMP/community-check"
+          "$RUNNER_TEMP/community-check/bin/python3" -I -m pip install --disable-pip-version-check --only-binary=:all: --no-deps PyYAML==6.0.3
+          echo "$RUNNER_TEMP/community-check/bin" >> "$GITHUB_PATH"
+      - name: Check local links and feedback forms
+        shell: python3 -I {0}
+        run: |
+          from pathlib import Path
+          import re
+          from urllib.parse import unquote, urlsplit
+
+          import yaml
+
+          root = Path.cwd().resolve()
+          errors = []
+          files = set()
+          for folder in (Path("."), Path(".github"), Path("profile"), Path("docs")):
+              for name in ("README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
+                           "SECURITY.md", "SUPPORT.md", "pull_request_template.md"):
+                  path = folder / name
+                  if path.is_file() and path.resolve().is_relative_to(root):
+                      files.add(path)
+
+          for path in sorted(files):
+              text = path.read_text(encoding="utf-8")
+              if not text.strip():
+                  errors.append(f"{path} is empty")
+              text = re.sub(r"(?ms)^ {0,3}([~\x60]{3,})[^\n]*\n.*?^ {0,3}\1\s*$", "", text)
+              for raw in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", text):
+                  url = urlsplit(raw)
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  base = root if url.path.startswith("/") else path.parent
+                  link = (base / unquote(url.path).lstrip("/")).resolve()
+                  if not link.is_relative_to(root) or not link.exists():
+                      errors.append(f"{path} has an invalid local link")
+
+          forms = 0
+          for key in ("ISSUE_TEMPLATE", "DISCUSSION_TEMPLATE"):
+              for path in sorted((Path(".github") / key).glob("*.y*ml")):
+                  if path.suffix not in {".yml", ".yaml"} or not path.resolve().is_relative_to(root):
+                      continue
+                  form = yaml.safe_load(path.read_text(encoding="utf-8"))
+                  forms += 1
+                  if path.stem == "config" and key == "ISSUE_TEMPLATE":
+                      for item in form.get("contact_links", []):
+                          if not all(item.get(k) for k in ("name", "url", "about")):
+                              errors.append(f"{path} has an incomplete contact link")
+                      continue
+                  if key == "ISSUE_TEMPLATE" and not (form.get("name") and form.get("description")):
+                      errors.append(f"{path} needs a name and description")
+                  ids = set()
+                  fields = 0
+                  for entry in form.get("body", []):
+                      attrs = entry.get("attributes", {})
+                      if entry.get("type") == "markdown":
+                          if not attrs.get("value"):
+                              errors.append(f"{path} has an empty markdown block")
+                          continue
+                      fields += 1
+                      if not attrs.get("label"):
+                          errors.append(f"{path} has a field without a label")
+                      if "id" in entry:
+                          key_id = entry["id"]
+                          if key_id in ids or not re.fullmatch(r"[A-Za-z0-9_-]+", str(key_id)):
+                              errors.append(f"{path} has a duplicate or invalid ID")
+                          ids.add(key_id)
+                  if not fields:
+                      errors.append(f"{path} has no input fields")
+
+          print(f"Checked {len(files)} documents and {forms} YAML files")
+          if errors:
+              raise SystemExit("\n".join(errors))

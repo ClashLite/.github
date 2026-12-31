@@ -1,0 +1,27 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开讨论区。请移除订阅链接、账号、密钥和个人网络信息。中文或英文均可。
+        Please redact private information. Chinese and English are welcome.
+  - type: input
+    id: mode
+    attributes:
+      label: 平台和分流模式 · Platform and mode
+      description: 例如 macOS、规则模式、系统代理。
+    validations:
+      required: true
+  - type: textarea
+    id: match
+    attributes:
+      label: 匹配场景 · Match example
+      description: 用虚构的域名或进程名描述命中条件，注明是否使用预设。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望与实际出口 · Expected and actual routes
+      description: 说明期望直连还是使用代理，以及实际命中了哪条规则。请勿粘贴完整配置。
+    validations:
+      required: true

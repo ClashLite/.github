@@ -1,0 +1,27 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开讨论区。请移除订阅链接、账号、密钥和个人网络信息。中文或英文均可。
+        Please redact private information. Chinese and English are welcome.
+  - type: input
+    id: screen
+    attributes:
+      label: 页面与平台 · Screen and platform
+      description: 说明页面、系统、主题与显示缩放。
+    validations:
+      required: true
+  - type: textarea
+    id: interaction
+    attributes:
+      label: 交互问题 · Current behavior
+      description: 描述当前操作和遇到的困难。
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议方案 · Suggested change
+      description: 可以附脱敏后的对比图，并说明不同窗口宽度下的预期行为。
+    validations:
+      required: false

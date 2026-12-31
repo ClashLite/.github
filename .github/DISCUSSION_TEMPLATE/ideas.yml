@@ -1,0 +1,27 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开讨论区。请移除订阅链接、账号、密钥和个人网络信息。中文或英文均可。
+        Please redact private information. Chinese and English are welcome.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 场景 · Use case
+      description: 说说你在什么情况下需要这项改进。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你的想法 · Proposal
+      description: 你希望怎样操作，得到什么结果？
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: 取舍 · Trade-offs
+      description: 可以分享现有替代方案，或需要兼顾的平台。
+    validations:
+      required: false

@@ -1,0 +1,27 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开讨论区。请移除订阅链接、账号、密钥和个人网络信息。中文或英文均可。
+        Please redact private information. Chinese and English are welcome.
+  - type: input
+    id: build
+    attributes:
+      label: 测试版本与系统 · Build and platform
+      description: 请写明预览版版本号或构建编号、系统及架构。
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: 测试结果 · Test results
+      description: 试用了哪些功能？与上一个版本相比有什么变化？
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 复现条件 · Steps or context
+      description: 如有异常，请补充最短复现步骤和脱敏后的截图。
+    validations:
+      required: false

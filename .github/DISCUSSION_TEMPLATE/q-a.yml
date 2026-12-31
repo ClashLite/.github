@@ -1,0 +1,27 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开讨论区。请移除订阅链接、账号、密钥和个人网络信息。中文或英文均可。
+        Please redact private information. Chinese and English are welcome.
+  - type: textarea
+    id: question
+    attributes:
+      label: 你的问题 · Question
+      description: 你想完成什么，遇到了什么现象？
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境 · Environment
+      description: 请提供系统、应用版本和使用的代理模式。
+    validations:
+      required: false
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已经尝试的方法 · What you tried
+      description: 可以附上看过的文档或脱敏后的报错。
+    validations:
+      required: false

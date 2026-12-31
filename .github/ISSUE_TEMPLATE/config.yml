@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用帮助 · Questions
+    url: https://github.com/ClashLite/Clash-Lite/discussions/categories/q-a
+    about: 安装、订阅、代理模式和一般用法可以先在问答区讨论。
+  - name: 客户端问题 · Desktop and Android
+    url: https://github.com/ClashLite/Clash-Lite/issues/new/choose
+    about: 桌面端和 Android 客户端统一在主仓库跟进。
+  - name: 安全问题 · Report privately
+    url: https://github.com/ClashLite/.github/blob/main/SECURITY.md
+    about: 涉及凭据、隐私或安全风险时，请先阅读私下报告指南。
