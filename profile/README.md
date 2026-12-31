@@ -9,10 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ClashLite/Clash-Lite/releases/latest"><strong>下载稳定版</strong></a> &nbsp;·&nbsp;
-  <a href="https://clashlite.github.io/ClashLite-web/download.html#android">Android</a> &nbsp;·&nbsp;
-  <a href="https://github.com/ClashLite/Clash-Lite/blob/main/docs/GUIDE.md">用户手册</a> &nbsp;·&nbsp;
-  <a href="https://github.com/ClashLite/ClashLite-Rules">分流规则</a> &nbsp;·&nbsp;
-  <a href="https://github.com/ClashLite/Clash-Lite/issues">反馈问题</a> &nbsp;·&nbsp;
-  <a href="https://github.com/ClashLite/Clash-Lite/blob/main/README.en.md">English</a>
+  <a href="https://github.com/ClashLite/Clash-Lite/releases/latest"><strong>下载稳定版</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://clashlite.github.io/ClashLite-web/download.html#android">Android</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/ClashLite/Clash-Lite/blob/main/docs/GUIDE.md">用户手册</a>
+  &emsp;
+  <a href="https://github.com/ClashLite/ClashLite-Rules" aria-label="分流规则">分&#8288;流&#8288;规&#8288;则</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/ClashLite/Clash-Lite/issues" aria-label="反馈问题">反&#8288;馈&#8288;问&#8288;题</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/ClashLite/Clash-Lite/blob/main/README.en.md">English</a>
 </p>
